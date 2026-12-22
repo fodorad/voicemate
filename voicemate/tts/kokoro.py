@@ -38,7 +38,7 @@ class KokoroSynthesizer:
     ) -> None:
         import onnxruntime
         from kokoro_onnx import Kokoro
-        from piper.phonemize_espeak import EspeakPhonemizer
+        from piper_tts.phonemize_espeak import EspeakPhonemizer
 
         session = onnxruntime.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
         self._kokoro = Kokoro.from_session(session, str(voices_path))
