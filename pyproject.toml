@@ -31,7 +31,7 @@ dependencies = [
   # Only the bundled Silero ONNX model file is used; inference runs through onnxruntime.
   "silero-vad>=6.0",
   # Piper also provides the espeak-ng phonemizer used for Kokoro (see voicemate.tts.kokoro).
-  "piper-tts>=1.3",
+  "piper-tts>=1.9",
   "kokoro-onnx>=0.5",
   # Parakeet runs on Apple MLX; on other platforms the ASR backend is unavailable.
   "parakeet-mlx>=0.5; sys_platform == 'darwin'",

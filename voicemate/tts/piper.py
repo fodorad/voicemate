@@ -15,7 +15,7 @@ class PiperSynthesizer:
     """
 
     def __init__(self, model_path: Path) -> None:
-        from piper import PiperVoice
+        from piper_tts import PiperVoice
 
         self._voice = PiperVoice.load(model_path)
         self.sample_rate: int = self._voice.config.sample_rate
