@@ -6,6 +6,8 @@ from pathlib import Path
 from tests.helpers import ToneSynthesizer
 from voicemate.config import Config
 from voicemate.models import PiperVoiceId, kokoro_paths, piper_voice_path
+from voicemate.tts.kokoro import KokoroSynthesizer
+from voicemate.tts.piper import PiperSynthesizer
 from voicemate.tts.voices import VoiceBank
 
 
@@ -56,13 +58,23 @@ class TestModelPaths(unittest.TestCase):
         self.assertEqual(kokoro_paths(config)[0].parent, Path("/tmp/vm/models/kokoro"))
 
 
+class TestMissingVoiceFiles(unittest.TestCase):
+    """The speech libraries load, and the error names the file that is missing."""
+
+    def test_piper_names_the_missing_voice(self):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(Exception, "voice.onnx"):
+            PiperSynthesizer(Path(tmp) / "voice.onnx")
+
+    def test_kokoro_names_the_missing_model(self):
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(Exception, "kokoro.onnx"):
+            KokoroSynthesizer(Path(tmp) / "kokoro.onnx", Path(tmp) / "voices.bin")
+
+
 @unittest.skipUnless(os.environ.get("VOICEMATE_INTEGRATION"), "downloads voices")
 class TestRealVoices(unittest.TestCase):  # pragma: no cover - integration only
     def test_piper_and_kokoro_render_audio(self):
         from voicemate import models
         from voicemate.config import load_config
-        from voicemate.tts.kokoro import KokoroSynthesizer
-        from voicemate.tts.piper import PiperSynthesizer
 
         config = load_config()
         piper = PiperSynthesizer(models.ensure_piper_voice(config, "hu_HU-anna-medium"))
